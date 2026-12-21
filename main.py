@@ -19,6 +19,15 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(EXCUSE + "\n")
+    # Verify what was actually written: read it back and confirm it
+    # matches the expected line exactly before declaring success.
+    with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+        written = f.read().strip()
+    if written != EXCUSE:
+        raise SystemExit(
+            "ERROR: /output/entry.txt content mismatch: "
+            f"expected {EXCUSE!r}, got {written!r}"
+        )
 
 
 if __name__ == "__main__":
